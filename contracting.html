@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sample Counselling Contract</title>
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f5f5f5;
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* Progress bar */
+    .progress-container {
+        background: #ddd;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        height: 24px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #4caf50;
+        text-align: center;
+        color: white;
+        font-size: 0.9em;
+        line-height: 24px;
+        transition: width 0.3s ease;
+    }
+
+    details {
+        background: #ffffff;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        padding: 12px 16px;
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+        font-size: 1.1em;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+    ul {
+        margin-top: 10px;
+        padding-left: 20px;
+    }
+
+    li {
+        margin-bottom: 6px;
+    }
+</style>
+</head>
+<body>
+
+<h1>SAMPLE CONTRACT</h1>
+
+<center>
+  <p>PROGRESS BAR</p>
+</center>
+
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar">0%</div>
+</div>
+
+
+<center>
+  <p>Click on each section heading for detailed steps</p>
+</center>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        Counsellor Responsibilities
+    </summary>
+    <ul>
+        <li>To be available at the agreed time</li>
+        <li>To start and end on time</li>
+        <li>To offer a quiet, appropriate and undisturbed space</li>
+        <li>To maintain safe, professional boundaries</li>
+        <li>To regard all contact and information as confidential unless safety is at risk</li>
+        <li>To encourage client autonomy</li>
+        <li>To work within the BACP Ethical Framework, including regular supervision</li>
+        <li>To review therapeutic work and relationship regularly</li>
+        <li>Alternative appointment offered if therapist cancels</li>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        Client Responsibilities
+    </summary>
+    <ul>
+        <li>Attend punctually</li>
+        <li>Provide 48 hours’ notice for cancellations</li>
+        <li>Pay one session in advance, then per session</li>
+        <li>Limit contact outside sessions to appointments only</li>
+        <li>Be respectful to the counsellor and property</li>
+        <li>Allow GP contact if serious safety concerns arise</li>
+        <li>Discuss readiness to end therapy</li>
+        <li>Disclose other therapeutic relationships</li>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        What the Therapist Offers
+    </summary>
+    <ul>
+        <li>Person-centred counselling</li>
+        <li>Supportive environment for self-discovery</li>
+        <li>Honesty and respect throughout counselling</li>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        Confidentiality
+    </summary>
+    <ul>
+        <li>Confidentiality has defined limits</li>
+        <li>Disclosure if risk of harm is present</li>
+        <li>Legal requirements (e.g. subpoena)</li>
+        <li>Terrorism or money laundering</li>
+        <li>Drug trafficking</li>
+        <li>Risk to children or vulnerable adults</li>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        Supervision and Confidentiality
+    </summary>
+    <ul>
+        <li>Regular professional supervision</li>
+        <li>No identifying client details shared</li>
+        <li>Supervisor bound by confidentiality</li>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        Records of Sessions
+    </summary>
+    <ul>
+        <li>No notes kept unless agreed</li>
+        <li>Notes kept if requested or required</li>
+        <li>Audio recording only with consent</li>
+        <li>Client may refuse recording</li>
+    </ul>
+</details>
+
+<details>
+    <summary>
+        <input type="checkbox" class="step-checkbox">
+        Contact
+    </summary>
+    <ul>
+        <li>Contact for appointment changes only</li>
+        <li>Email or text if phone unavailable</li>
+        <li>Late cancellation charged in full</li>
+        <li>No public disclosure of therapeutic relationship</li>
+        <li>Website provides urgent out-of-hours support</li>
+    </ul>
+</details>
+
+<script>
+    const checkboxes = document.querySelectorAll('.step-checkbox');
+    const progressBar = document.getElementById('progressBar');
+
+    function updateProgress() {
+        const total = checkboxes.length;
+        const checked = document.querySelectorAll('.step-checkbox:checked').length;
+        const percent = Math.round((checked / total) * 100);
+
+        progressBar.style.width = percent + '%';
+        progressBar.textContent = percent + '%';
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+</script>
+
+</body>
+</html>

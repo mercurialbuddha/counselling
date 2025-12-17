@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Person-Centered Therapy Session Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Person-Centered Therapy Session Guide</h1>
+
+    <p>
+        Select the stage you are currently working in to view suggested prompts,
+        therapeutic skills, and strategies.
+    </p>
+
+    <select id="stageSelect">
+        <option value="">-- Select Stage (1–7) --</option>
+        <option value="1">1. Building Rapport and Establishing Trust</option>
+        <option value="2">2. Clarifying Feelings and Experiences</option>
+        <option value="3">3. Deepening the Exploration of Emotions</option>
+        <option value="4">4. Exploring Impact of Past Experiences</option>
+        <option value="5">5. Recognizing and Integrating Core Issues</option>
+        <option value="6">6. Building Self-awareness and Insight</option>
+        <option value="7">7. Concluding the Session and Planning for Future Sessions</option>
+    </select>
+
+    <div id="output"></div>
+
+    <div class="footer">
+        Person-Centered Therapy • Interactive Session Guide
+    </div>
+</div>
+
+<script>
+    const stages = {
+        1: {
+            stage: "Building Rapport and Establishing Trust",
+            prompts: [
+                "I wonder how you are feeling today.",
+                "Tell me about what's on your mind.",
+                "I would like to understand more about your experience right now."
+            ],
+            skills: [
+                "Active listening",
+                "Empathy",
+                "Unconditional positive regard",
+                "Open body language"
+            ],
+            strategies: [
+                "Use reflective listening to make sure the client feels heard.",
+                "Ask open-ended statements to invite the client to share more."
+            ]
+        },
+        2: {
+            stage: "Clarifying Feelings and Experiences",
+            prompts: [
+                "Tell me more about what’s been bothering you.",
+                "I would like to understand more about what triggered these feelings.",
+                "I wonder if there is something deeper behind what you are feeling."
+            ],
+            skills: [
+                "Empathetic responses",
+                "Clarification",
+                "Summarizing"
+            ],
+            strategies: [
+                "Encourage the client to describe their feelings in more depth.",
+                "Use summarizing to reflect their experience and show understanding."
+            ]
+        },
+        3: {
+            stage: "Deepening the Exploration of Emotions",
+            prompts: [
+                "Describe for me what you’re feeling right now.",
+                "I’d like to understand more about the emotions you’re experiencing.",
+                "My sense is that there’s more to this – would you like to share more?"
+            ],
+            skills: [
+                "Active listening",
+                "Self-reflection",
+                "Mirroring"
+            ],
+            strategies: [
+                "Facilitate deeper exploration by gently encouraging the client to go beyond surface-level emotions.",
+                "Use reflective techniques to mirror the client’s emotional state."
+            ]
+        },
+        4: {
+            stage: "Exploring Impact of Past Experiences",
+            prompts: [
+                "I wonder how past experiences might be influencing how you are feeling now.",
+                "Tell me more about any past situations that might be relevant here.",
+                "I would like to hear more about how this connects to your past."
+            ],
+            skills: [
+                "Reflective listening",
+                "Non-directive questioning",
+                "Facilitating emotional exploration"
+            ],
+            strategies: [
+                "Be patient and non-judgmental when discussing past experiences.",
+                "Encourage the client to connect past and present emotional states."
+            ]
+        },
+        5: {
+            stage: "Recognizing and Integrating Core Issues",
+            prompts: [
+                "My sense is that this issue is deeply tied to your core beliefs.",
+                "Tell me more about how this issue affects you on a deeper level.",
+                "I would like to understand more about what you think the root of this issue is."
+            ],
+            skills: [
+                "Reframing",
+                "Summarization",
+                "Gently challenging unhelpful patterns"
+            ],
+            strategies: [
+                "Help the client explore any core beliefs or unhelpful thought patterns.",
+                "Gently point out inconsistencies or patterns in the client’s narrative."
+            ]
+        },
+        6: {
+            stage: "Building Self-awareness and Insight",
+            prompts: [
+                "I wonder what you might learn about yourself through this experience.",
+                "Describe for me any insights you’ve had so far.",
+                "My sense is that you are beginning to understand more about yourself."
+            ],
+            skills: [
+                "Reflection",
+                "Insight facilitation",
+                "Empowering the client"
+            ],
+            strategies: [
+                "Encourage self-discovery and reflection on what the client has learned.",
+                "Use open-ended statements to encourage deeper insight."
+            ]
+        },
+        7: {
+            stage: "Concluding the Session and Planning for Future Sessions",
+            prompts: [
+                "I would like to hear what you’ll take away from today’s session.",
+                "Tell me what you feel you've learned or understood differently today.",
+                "My sense is that you’ve made some progress – what would you like to focus on next time?"
+            ],
+            skills: [
+                "Affirmation",
+                "Positive reinforcement",
+                "Collaborative planning"
+            ],
+            strategies: [
+                "Summarize the key insights and affirm the client’s progress.",
+                "Collaboratively set goals for the next session."
+            ]
+        }
+    };
+
+    document.getElementById("stageSelect").addEventListener("change", function () {
+        const stageNumber = this.value;
+        const output = document.getElementById("output");
+        output.innerHTML = "";
+
+        if (!stageNumber) return;
+
+        const stage = stages[stageNumber];
+
+        output.innerHTML = `
+            <h2>Stage ${stageNumber}: ${stage.stage}</h2>
+
+            <div class="section">
+                <h3>Prompts to Use</h3>
+                <ul>${stage.prompts.map(p => `<li>${p}</li>`).join("")}</ul>
+            </div>
+
+            <div class="section">
+                <h3>Therapeutic Skills to Employ</h3>
+                <ul>${stage.skills.map(s => `<li>${s}</li>`).join("")}</ul>
+            </div>
+
+            <div class="section">
+                <h3>Strategies to Overcome Challenges</h3>
+                <ul>${stage.strategies.map(s => `<li>${s}</li>`).join("")}</ul>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
